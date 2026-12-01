@@ -16,3 +16,7 @@ Use the requirement ID in each test name. Import the exported functions from `sr
 6. [REQ-MATH-006] **Percentage:** Verify `calculatePercentage(25, 100) === 25`, `calculatePercentage(1, 3)` is approximately `33.33333333333333`, and a total of `0` or `-0` returns `0`.
 
 7. [REQ-MATH-007] **Modulo:** Verify `modulo(7, 4) === 3`, `modulo(-7, 4) === 1`, and `modulo(5.5, 2)` is approximately `1.5`. Dividing modulo by `0` or `-0` must throw `Error` with message `Cannot modulo by zero`.
+
+8. [REQ-MATH-031] Even numbers: Verify isEven(4), isEven(0), and isEven(-2) return true.
+
+9. [REQ-MATH-032] Odd numbers and non-integers: Verify isEven(3), isEven(-3), and isEven(2.5) return false.
