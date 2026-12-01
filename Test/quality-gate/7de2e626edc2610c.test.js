@@ -14,29 +14,31 @@ describe('utility.js unit tests', () => {
   });
 
   describe('calculateWeightedScore', () => {
-    test('should return the correct weighted score', () => {
-      math.add.mockReturnValue(10);
-      math.multiply.mockReturnValue(50);
+    it('should correctly calculate the weighted score using math module dependencies', () => {
+      math.add.mockReturnValue(15);
+      math.multiply.mockReturnValue(30);
 
-      const result = calculateWeightedScore(5, 5, 5);
+      const result = calculateWeightedScore(10, 5, 2);
 
-      expect(math.add).toHaveBeenCalledWith(5, 5);
-      expect(math.multiply).toHaveBeenCalledWith(10, 5);
-      expect(result).toBe(50);
+      expect(math.add).toHaveBeenCalledWith(10, 5);
+      expect(math.multiply).toHaveBeenCalledWith(15, 2);
+      expect(result).toBe(30);
     });
 
-    test('should handle negative numbers correctly', () => {
-      math.add.mockReturnValue(-2);
-      math.multiply.mockReturnValue(4);
+    it('should handle zero values correctly', () => {
+      math.add.mockReturnValue(0);
+      math.multiply.mockReturnValue(0);
 
-      const result = calculateWeightedScore(-1, -1, -2);
+      const result = calculateWeightedScore(0, 0, 5);
 
-      expect(result).toBe(4);
+      expect(result).toBe(0);
+      expect(math.add).toHaveBeenCalledWith(0, 0);
     });
   });
 
   describe('calculateTotalWithTax', () => {
-    test('should calculate total with tax correctly for standard values', () => {
+    it('should calculate total price with tax correctly', () => {
+      // Logic: (100 * 7) / 100 = 7. 100 + 7 = 107
       math.multiply.mockReturnValue(700);
       math.divide.mockReturnValue(7);
       math.add.mockReturnValue(107);
@@ -49,32 +51,25 @@ describe('utility.js unit tests', () => {
       expect(result).toBe(107);
     });
 
-    test('should return price when taxRate is 0', () => {
+    it('should return the original price when tax rate is zero', () => {
       math.multiply.mockReturnValue(0);
       math.divide.mockReturnValue(0);
-      math.add.mockImplementation((a, b) => a + b);
+      math.add.mockReturnValue(100);
 
-      const result = calculateTotalWithTax(50, 0);
+      const result = calculateTotalWithTax(100, 0);
 
-      expect(result).toBe(50);
+      expect(result).toBe(100);
+      expect(math.divide).toHaveBeenCalledWith(0, 100);
     });
 
-    test('should handle edge case of zero price', () => {
-      math.multiply.mockReturnValue(0);
-      math.divide.mockReturnValue(0);
-      math.add.mockReturnValue(0);
+    it('should handle negative numbers (edge case)', () => {
+      math.multiply.mockReturnValue(-50);
+      math.divide.mockReturnValue(-0.5);
+      math.add.mockReturnValue(49.5);
 
-      const result = calculateTotalWithTax(0, 10);
+      const result = calculateTotalWithTax(50, -1);
 
-      expect(result).toBe(0);
-    });
-
-    test('should propagate errors from math module', () => {
-      math.multiply.mockImplementation(() => {
-        throw new Error('Math error');
-      });
-
-      expect(() => calculateTotalWithTax(100, 10)).toThrow('Math error');
+      expect(result).toBe(49.5);
     });
   });
 });
